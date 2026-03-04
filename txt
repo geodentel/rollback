@@ -1,0 +1,30 @@
+Antecedentes:
+Estado inicial (estable):
+Dataiku DSS 12.4 operando correctamente e integrado con Cloudera a través del EAP (UAT) para cargas Hadoop, Hive y Spark.
+Evolución del DSS:
+1.	Upgrade a DSS 13 + Java 11: operación correcta, sin afectación relevante.
+2.	Motivo del cambio: requerimiento de Seguridad para actualizar DSS a una versión con soporte vigente / alineada a políticas internas.
+3.	Upgrade a DSS 14: debido a que la versión 13 no estaba autorizada por políticas internas de seguridad, se ejecuta el upgrade a DSS 14 conforme al CAP [____].
+Situación actual:
+Versión: 
+Dataiku DSS 14 en el nodo UAT.
+Comportamiento:
+DSS 14 funciona de manera general, sin embargo, falla la integración/interacción con Cloudera a través del EAP de UAT, afectando:
+Conectividad y ejecución para Hadoop, Hive y Spark.
+Causa:
+Incompatibilidades relacionadas con versionado de dependencias, compatibilidad de Java y librerías requeridos por DSS 14 vs. los componentes actualmente disponibles en el EAP de UAT.
+Resumen:
+
+El EAP de UAT mantiene versiones de CDH / Java / dependencias que no son compatibles con los requerimientos de integración de DSS 14, provocando fallas en hive y spark y componentes relacionados.
+Solución:
+Downgrade a dataiku 14 – dataiku 12.4
+Restricciones:
+De acuerdo con la documentación oficial de Dataiku, NO existe un procedimiento soportado de “downgrade”, es decir NO es posible realizar downgrade de DSS 14 → DSS 12.4 mediante comandos del dssadmin desde la app.
+Alternativa:
+La alternativa viable en este escenario es un rollback a un DSS_DATA previo estable.
+Plan de trabajo:
+Rollback a Dataiku DSS 12.4
+Descripción:
+Reinstalar binarios DSS 12.4.x y apuntar al DSS_DATA_DIR que se tenía cuando el entorno era estable.
+Steps: 
+
